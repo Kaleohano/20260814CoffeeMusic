@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee Music · p5.js</title>
+
+    <!-- p5.js 核心库 -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f4f3ef;
+        --ink: #242833;
+        --blue: #245dff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        overflow-x: hidden;
+        background: #ececea;
+        font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+
+      main {
+        display: flex;
+        align-items: flex-start;
+        gap: 22px;
+        padding: 24px;
+      }
+
+      /* 画布始终保持 3:4，并在小屏幕上自动缩放。 */
+      canvas {
+        display: block;
+        width: min(75vw, 720px) !important;
+        height: min(100vw, 960px) !important;
+        max-height: calc(100vh - 36px);
+        max-width: calc((100vh - 36px) * 0.75);
+        border: 1px solid rgb(35 40 52 / 7%);
+        border-radius: 22px;
+        box-shadow: 0 18px 70px rgb(35 40 52 / 8%);
+      }
+
+      /* 可调参数面板；按 H 可显示/隐藏。 */
+      #controls {
+        width: 220px;
+        padding: 18px;
+        border: 1px solid rgb(35 40 52 / 7%);
+        border-radius: 18px;
+        background: rgb(250 250 248 / 90%);
+        color: var(--ink);
+        box-shadow: 0 14px 44px rgb(35 40 52 / 6%);
+        backdrop-filter: blur(18px);
+      }
+
+      #controls h1 {
+        margin: 0 0 7px;
+        font: 600 12px/1.2 Inter, sans-serif;
+        letter-spacing: 0.18em;
+      }
+
+      #controls p {
+        margin: 0 0 14px;
+        color: rgb(35 40 52 / 42%);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .control {
+        margin-top: 15px;
+      }
+
+      .control label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        color: rgb(35 40 52 / 68%);
+        font-size: 10px;
+      }
+
+      .control output {
+        font-variant-numeric: tabular-nums;
+        opacity: 0.55;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        height: 3px;
+        accent-color: var(--blue);
+      }
+
+      @media (max-width: 860px) {
+        main {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        #controls {
+          width: min(75vw, 720px);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      原生图片源作为 p5.loadImage 的本地文件兜底：
+      即使直接双击打开 index.html，专辑封面也能被画入 Canvas。
+    -->
+    <img
+      id="album-cover-source"
+      src="./album-cover.jpg"
+      alt=""
+      aria-hidden="true"
+      hidden
+    />
+
+    <main>
+      <!-- p5.js 会把 3:4 画布插入这里。 -->
+      <div id="canvas-wrap"></div>
+
+      <!-- 所有滑杆由 sketch.js 根据 PARAMS 自动生成。 -->
+      <aside id="controls">
+        <h1>COFFEE MUSIC</h1>
+        <p>实时参数 · H 隐藏面板 · 空格暂停唱片 · S 保存画面</p>
+      </aside>
+    </main>
+
+    <script src="sketch.js"></script>
+  </body>
+</html>
